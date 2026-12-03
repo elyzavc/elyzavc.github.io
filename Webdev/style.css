@@ -361,3 +361,16 @@ button {
     /* Adjust spacing between letters */
     letter-spacing: 1px;
 }
+/* Footer animation */
+@keyframes softGlow {
+    from {
+        filter: drop-shadow(black 0 0 0px);
+    }
+        to {
+            filter: drop-shadow(gold 0 0 10px);
+        }
+    }
+/* Apply glow animation with hover */
+.footer-icon:hover {
+    animation: softGlow 2s infinite;
+}
