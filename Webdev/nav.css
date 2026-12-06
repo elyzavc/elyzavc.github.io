@@ -1,85 +1,178 @@
+
+/* General navigation styling */
 html {
     font-family: poppins, sans-serif;
     font-size: 17px;
 }
+
 header {
     display: flex;
     height: 10rem;
     justify-content: space-around;
     align-items: center;
     padding: 10px;
-
 }
+
 .logo img {
     display: block;
-    width: 150px;
-    height: 150px;
+    width: 70px;
+    height: auto;
 }
+
 nav ul {
     display: flex;
     list-style-type: none;
     padding: 30px;
-    font-size:25px;
-
-   
+    font-size: 25px;
 }
+
 nav ul li {
     margin: 10px;
 }
+
 nav a {
     color: rgb(0, 0, 0);
     text-decoration: none;
 }
+
 nav a:hover {
     color: #9db8e1;
     text-decoration: underline;
 }
 
+/* Hide mobile navigation by default */
 .mobile-menu {
     display: none;
 }
+
+/* Hide hamburger checkbox */
 #menu-toggle {
     display: none;
 }
 
-/* hide on desktop */
+/* Hide Projects checkbox */
+#projects-toggle {
+    display: none;
+}
+
+/* Hide hamburger on desktop */
 .hamburger {
     display: none;
 }
 
-/* shows menu when the checkbox is checked */
-#menu-toggle:checked ~ .mobile-menu {
-    display: block; 
-}
-
-/* stacks menu items vertically */
-.mobile-menu ul {
-    display: block;
-    list-style-type: none;
-    padding: 0;
-}
-@media (min-width: 768px) {
-  .hamburger {
-    display: none;
-  }
-
-  .mobile-menu {
-    display: block;
-  }
-
-  .mobile-menu ul {
-    display: flex;
-    gap: 1rem;
-  }
-}
-
-@media (max-width: 767px) {
-  .hamburger {
-    display: block;
-    font-size: 30px;
-    cursor: pointer;
-}
-}
+/* Hide Projects dropdown by default */
 .dropdown-menu {
-   text-align: center;
+    display: none;
+    text-align: center;
+    list-style-type: none;
+}
+
+/* Show dropdown when Projects is clicked */
+#projects-toggle:checked ~ .dropdown-menu {
+    display: block;
+}
+
+/* Projects label styling */
+.projects-label {
+    cursor: pointer;
+    color: black;
+}
+
+/* Desktop navigation */
+@media (min-width: 768px) {
+
+    /* Show navigation */
+    .mobile-menu {
+        display: block;
+    }
+
+    /* Display navigation links horizontally */
+    .mobile-menu > ul {
+        display: flex;
+        gap: 1rem;
+    }
+
+    /* Hide hamburger */
+    .hamburger {
+        display: none;
+    }
+
+    /* Hide Projects checkbox on desktop */
+    #projects-toggle {
+        display: none;
+    }
+
+    /* Display Projects as navigation text */
+    .projects-label {
+        display: inline;
+    }
+    .dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 180px;
+    padding: 10px;
+    background-color: white;
+    z-index: 1000;
+}
+
+}
+
+/* Mobile navigation */
+@media (max-width: 767px) {
+
+    /* Show hamburger */
+    .hamburger {
+        display: block;
+        font-size: 30px;
+        cursor: pointer;
+    }
+
+    /* Hide navigation until hamburger is clicked */
+    .mobile-menu {
+        display: none;
+    }
+
+    /* Show navigation when hamburger is clicked */
+    #menu-toggle:checked ~ .mobile-menu {
+        display: block;
+    }
+
+    /* Stack navigation links vertically */
+    .mobile-menu ul {
+        display: block;
+        list-style-type: none;
+        padding: 0;
+    }
+
+    /* Hide dropdown until Projects is clicked */
+    .dropdown-menu {
+        display: none;
+    }
+/* Hide Projects checkbox */
+#projects-toggle {
+    display: none;
+}
+
+/* Hide dropdown by default */
+.dropdown-menu {
+    display: none;
+    text-align: center;
+    list-style-type: none;
+}
+    /* Show dropdown when Projects is clicked */
+    #projects-toggle:checked ~ .dropdown-menu {
+        display: block;
+    }
+
+    /* Style Projects label */
+    .projects-label {
+        display: inline-block;
+        cursor: pointer;
+    }
+
 }

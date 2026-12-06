@@ -269,13 +269,18 @@ div.setting {
     font-family: Poppins, sans-serif;
 }
 
+
 /* project grid layout */
 .projects {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto;
     gap: 30px;
     padding: 30px;
+}
+
+/* Project heading spans both columns */
+.projects h1 {
+    grid-column: 1 / -1;
 }
 
 .projects section {
@@ -284,7 +289,23 @@ div.setting {
     border-radius: 10px;
 }
 
-/* media sizing */
+/* First project horizontal layout */
+.projects .EnglishTeacher {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    gap: 30px;
+}
+
+/* First project image sizing */
+.projects .EnglishTeacher img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Media sizing for other project images */
 img.boe,
 img.fukushima,
 img.sf {
@@ -293,12 +314,22 @@ img.sf {
     border-radius: 10px;
 }
 
+/* Mobile layout */
 @media screen and (max-width: 768px) {
     .projects {
         grid-template-columns: 1fr;
         gap: 20px;
     }
+
+    .projects .EnglishTeacher {
+        grid-template-columns: 1fr;
+    }
+
+    .projects .EnglishTeacher img {
+        height: auto;
+    }
 }
+
 /* table styling */
 tbody tr:nth-child(odd) {
   background-color: #f2f2f2;
@@ -373,4 +404,45 @@ button {
 /* Apply glow animation with hover */
 .footer-icon:hover {
     animation: softGlow 2s infinite;
+}
+
+/*Contact form styling */
+
+.contact-form {
+    max-width: 650px;
+    margin:30px auto;
+    background-color: #eefbff;
+    border-radius: 10px;
+    border:5px solid #6b6b6b;
+    padding-top: 10px;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    padding: 5px;
+    font-family: Poppins, sans-serif;
+    font-size: 16px;
+}
+
+.contact-form textarea {
+    min-height: 100px;
+}
+.contact-form .form-group {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 15px;
+
+}
+.contact-form > fieldset {
+    border: none;
+}
+
+.contact-form input,
+.contact-form textarea {
+    box-sizing: border-box;
+}
+
+.contact-method label {
+    display: inline;
 }

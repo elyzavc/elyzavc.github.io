@@ -4,34 +4,50 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="nav.css">
-    <title>Home Page</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" type="image/x-icon" href="media/favicon.ico">
+    <title>Projects</title>
     <!--
         Name:Elyza Chhoeung
-        Date:December 2nd, 2026
+        Date:12/2/2026
         Course:IS_LT 7355
         Description:Web Design and Development Project
         -->
-
+    <!-- Insert Logo and Rest of Navigation
+         -->
 </head>
 
-<body class="about-page">
+<body>
     <header>
         <div class="logo">
             <img src="media/logo.png" alt="Elyza's Site Logo">
         </div>
 
-          <nav>
-            <ul>
-                <li><a href="https://elyzavc.github.io/Webdev/index.html">Home</a></li>
-                <li><a href="https://elyzavc.github.io/Webdev/about.html">About</a></li>
-                <li><a href="https://elyzavc.github.io/Webdev/portfolio.html">Projects</a></li>
-                <li><a href="https://elyzavc.github.io/Webdev/reflection.html">Philosophy</a></li>
-                <li><a href="https://elyzavc.github.io/Webdev/contact.html">Contact</a></li>
+<input type="checkbox" id="menu-toggle">
+<label for="menu-toggle" class="hamburger">☰</label>
+
+<nav class="mobile-menu">
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+
+        <li class="dropdown">
+            <input type="checkbox" id="projects-toggle">
+            <label for="projects-toggle" class="projects-label">Projects</label>
+
+            <ul class="dropdown-menu">
+                <li><a href="portfolio.html#english-teacher">English Teacher</a></li>
+                <li><a href="portfolio.html#fukushima">Fukushima</a></li>
+                <li><a href="portfolio.html#site-facilitator">Site Facilitator</a></li>
             </ul>
-        </nav>
-    </header>
+        </li>
+
+        <li><a href="reflection.html">Philosophy</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</nav>
+</header>
     <main>
     <h1> <!-- INSERT LOGO -->Elyza Chhoeung's Portfolio </h1>
     <div class="intro">
