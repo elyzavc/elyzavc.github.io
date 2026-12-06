@@ -54,7 +54,10 @@ nav a:hover {
 #projects-toggle {
     display: none;
 }
-
+/* Position dropdown relative to Projects */
+.dropdown {
+    position: relative;
+}
 /* Hide hamburger on desktop */
 .hamburger {
     display: none;
